@@ -15,7 +15,7 @@ class Setting extends Model implements RendersPublicOutput
      *
      * @var list<string>
      */
-    public const MEDIA_KEYS = ['logo', 'heroImage'];
+    public const MEDIA_KEYS = ['logo', 'favicon', 'heroImage'];
 
     /**
      * Địa chỉ video nền của hero. Là URL chứ không phải media id: file mp4 vài

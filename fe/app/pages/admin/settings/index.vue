@@ -42,6 +42,14 @@ const { user } = useAuth()
 
 const saving = ref(false)
 
+/** Ngôn ngữ đang sửa ở ô địa chỉ. */
+const addressLocale = ref<Locale>(SUPPORTED_LOCALES[0]!)
+
+/** Ngôn ngữ đang sửa ở phần khẩu hiệu. */
+const heroLocale = ref<Locale>(SUPPORTED_LOCALES[0]!)
+
+const localeTabs = SUPPORTED_LOCALES.map(locale => ({ label: LOCALE_LABELS[locale], value: locale }))
+
 const { data: settings } = await useAsyncData(
   'admin:settings',
   async () => (await api<Envelope<SettingsMap>>('/admin/settings')).data,
@@ -56,10 +64,13 @@ function localisedText(): Record<Locale, string> {
   return Object.fromEntries(SUPPORTED_LOCALES.map(locale => [locale, ''])) as Record<Locale, string>
 }
 
+const faviconPreview = computed(() => (settings.value?.favicon as Media | null) ?? null)
+
 const heroImagePreview = computed(() => (settings.value?.heroImage as Media | null) ?? null)
 
 const form = reactive({
   logo: (logoPreview.value?.id ?? null) as number | null,
+  favicon: (faviconPreview.value?.id ?? null) as number | null,
   heroImage: (heroImagePreview.value?.id ?? null) as number | null,
   heroVideo: (settings.value?.heroVideo as string) ?? '',
   hotline: (settings.value?.hotline as string) ?? '',
@@ -140,7 +151,7 @@ async function submit() {
 
 <template>
   <form @submit.prevent="submit">
-    <AdminPageHeader title="Cấu hình" subtitle="Logo, thông tin liên hệ, mã QR, ảnh nền và khẩu hiệu trang chủ, mạng xã hội.">
+    <AdminPageHeader title="Cấu hình" subtitle="Logo, favicon, thông tin liên hệ, mã QR, ảnh nền và khẩu hiệu trang chủ, mạng xã hội.">
       <template #actions>
         <UButton type="submit" :loading="saving" icon="i-lucide-save" :disabled="user?.role !== 'admin'">
           Lưu
@@ -152,12 +163,21 @@ async function submit() {
       <section class="space-y-4 rounded-lg border border-neutral-200 bg-white p-6 lg:col-span-2">
         <h2 class="text-sm font-semibold text-neutral-700">Thương hiệu</h2>
 
-        <AdminFormField
-          label="Logo"
-          hint="Hiển thị ở đầu trang và chân trang. Để trống sẽ dùng logo mặc định đi kèm mã nguồn."
-        >
-          <AdminMediaPicker v-model="form.logo" :preview="logoPreview" />
-        </AdminFormField>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <AdminFormField
+            label="Logo"
+            hint="Hiển thị ở đầu trang và chân trang. Để trống sẽ dùng logo mặc định đi kèm mã nguồn."
+          >
+            <AdminMediaPicker v-model="form.logo" :preview="logoPreview" />
+          </AdminFormField>
+
+          <AdminFormField
+            label="Favicon"
+            hint="Biểu tượng nhỏ hiện trên tab trình duyệt. Nên dùng ảnh vuông, tối thiểu 64×64 (đẹp nhất 512×512). Để trống sẽ dùng favicon mặc định."
+          >
+            <AdminMediaPicker v-model="form.favicon" :preview="faviconPreview" />
+          </AdminFormField>
+        </div>
       </section>
 
       <section class="space-y-4 rounded-lg border border-neutral-200 bg-white p-6">
@@ -171,8 +191,15 @@ async function submit() {
           <UInput v-model="form.email" type="email" class="w-full" />
         </AdminFormField>
 
-        <AdminFormField v-for="locale in SUPPORTED_LOCALES" :key="locale" :label="`Địa chỉ (${LOCALE_LABELS[locale]})`">
-          <UTextarea v-model="form.address[locale]" :rows="2" class="w-full" />
+        <AdminFormField label="Địa chỉ">
+          <UTabs
+            v-model="addressLocale"
+            :items="localeTabs"
+            :content="false"
+            size="xs"
+            class="w-full"
+          />
+          <UTextarea v-model="form.address[addressLocale]" :rows="2" class="mt-2 w-full" />
         </AdminFormField>
       </section>
 
@@ -180,16 +207,29 @@ async function submit() {
         <h2 class="text-sm font-semibold text-neutral-700">Mạng xã hội</h2>
         <p class="-mt-2 text-xs text-neutral-500">Chỉ những mạng đang bật mới hiện ở chân trang. Tắt là ẩn khỏi site, địa chỉ vẫn giữ nguyên ở đây.</p>
 
-        <AdminFormField
-          v-for="(link, network) in form.social"
-          :key="network"
-          :label="SOCIAL_LABELS[network] ?? network"
-        >
-          <div class="flex items-center gap-3">
-            <UInput v-model="link.url" placeholder="https://" class="flex-1" />
-            <USwitch v-model="link.enabled" :aria-label="`Hiện ${SOCIAL_LABELS[network] ?? network} trên site`" />
-          </div>
-        </AdminFormField>
+        <ul class="space-y-3">
+          <li
+            v-for="(link, network) in form.social"
+            :key="network"
+            class="flex items-end gap-3"
+            :class="{ 'opacity-60': !link.enabled }"
+          >
+            <USwitch
+              v-model="link.enabled"
+              class="mb-2"
+              :aria-label="`Hiện ${SOCIAL_LABELS[network] ?? network} trên site`"
+            />
+
+            <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-neutral-200 bg-white">
+              <SiteSocialIcon :network="String(network)" colored class="size-5" />
+            </span>
+
+            <div class="min-w-0 flex-1">
+              <p class="mb-1 text-xs font-medium text-neutral-600">{{ SOCIAL_LABELS[network] ?? network }}</p>
+              <UInput v-model="link.url" placeholder="https://" class="w-full" />
+            </div>
+          </li>
+        </ul>
       </section>
 
       <section class="space-y-4 rounded-lg border border-neutral-200 bg-white p-6 lg:col-span-2">
@@ -289,19 +329,21 @@ async function submit() {
       <section class="space-y-5 rounded-lg border border-neutral-200 bg-white p-6 lg:col-span-2">
         <h2 class="text-sm font-semibold text-neutral-700">Khẩu hiệu trang chủ</h2>
 
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div v-for="locale in SUPPORTED_LOCALES" :key="locale" class="space-y-4">
-            <p class="text-xs font-medium uppercase tracking-wide text-neutral-400">{{ LOCALE_LABELS[locale] }}</p>
+        <UTabs
+          v-model="heroLocale"
+          :items="localeTabs"
+          :content="false"
+          size="xs"
+          class="w-full"
+        />
 
-            <AdminFormField label="Tiêu đề">
-              <UInput v-model="form.hero[locale].title" class="w-full" />
-            </AdminFormField>
+        <AdminFormField label="Tiêu đề">
+          <UInput v-model="form.hero[heroLocale].title" class="w-full" />
+        </AdminFormField>
 
-            <AdminFormField label="Mô tả">
-              <UTextarea v-model="form.hero[locale].subtitle" :rows="3" class="w-full" />
-            </AdminFormField>
-          </div>
-        </div>
+        <AdminFormField label="Mô tả">
+          <UTextarea v-model="form.hero[heroLocale].subtitle" :rows="3" class="w-full" />
+        </AdminFormField>
       </section>
     </div>
   </form>

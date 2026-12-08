@@ -16,6 +16,8 @@ export interface SiteSettings {
   contactQr?: ContactQr[]
   /** Null when the admin has not uploaded one; SiteLogo falls back to the bundled mark. */
   logo?: Media | null
+  /** Biểu tượng tab trình duyệt; null thì dùng /favicon.ico đi kèm mã nguồn. */
+  favicon?: Media | null
   /** Ảnh nền hero trang chủ, cũng dùng làm poster khi có `heroVideo`. */
   heroImage?: Media | null
   /** URL video nền hero. Là địa chỉ ngoài chứ không phải media id — xem Setting::URL_KEYS. */

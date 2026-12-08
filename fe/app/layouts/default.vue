@@ -1,3 +1,12 @@
+<script setup lang="ts">
+const { data: site } = await useSiteData()
+
+// Không có favicon tuỳ chỉnh thì không thêm gì: trình duyệt tự lấy /favicon.ico.
+useHead({
+  link: computed(() => site.value?.favicon?.url ? [{ rel: 'icon', href: site.value.favicon.url }] : []),
+})
+</script>
+
 <template>
   <div class="flex min-h-screen flex-col">
     <SiteUtilityNav />

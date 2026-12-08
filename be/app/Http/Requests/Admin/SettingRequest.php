@@ -57,6 +57,7 @@ class SettingRequest extends FormRequest
             'settings.heroVideo.url' => 'Địa chỉ video nền phải bắt đầu bằng https:// và trỏ tới một file video (ví dụ https://cdn.example.com/hero.mp4).',
             'settings.heroVideo.max' => 'Địa chỉ video nền quá dài (tối đa 2048 ký tự).',
             'settings.heroImage.exists' => 'Ảnh nền vừa chọn không còn trong thư viện ảnh.',
+            'settings.favicon.exists' => 'Favicon vừa chọn không còn trong thư viện ảnh.',
             'settings.logo.exists' => 'Logo vừa chọn không còn trong thư viện ảnh.',
             'settings.social.*.url.url' => 'Địa chỉ mạng xã hội phải là đường dẫn đầy đủ, bắt đầu bằng https:// (ví dụ https://www.tiktok.com/@taida).',
             'settings.contactQr.*.label.required' => 'Mỗi mã QR cần một tên gọi (ví dụ Zalo, WeChat).',
