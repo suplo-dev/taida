@@ -3,7 +3,7 @@ const { data: site } = await useSiteData()
 
 // Không có favicon tuỳ chỉnh thì không thêm gì: trình duyệt tự lấy /favicon.ico.
 useHead({
-  link: computed(() => site.value?.favicon?.url ? [{ rel: 'icon', href: site.value.favicon.url }] : []),
+  link: computed(() => site.value?.settings.favicon?.url ? [{ rel: 'icon', href: site.value.settings.favicon.url }] : []),
 })
 </script>
 
