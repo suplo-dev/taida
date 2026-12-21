@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\V1\Admin;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\CategoryController;
+use App\Http\Controllers\Api\V1\CertificateController;
 use App\Http\Controllers\Api\V1\IndustryController;
 use App\Http\Controllers\Api\V1\MenuController;
 use App\Http\Controllers\Api\V1\PageController;
@@ -39,6 +40,13 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::get('/menus/{location}', [MenuController::class, 'show'])->name('menus.show');
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::get('/search', SearchController::class)->name('search');
+
+    // Tra cứu theo từ khoá nên không cache; giới hạn tần suất để không bị
+    // dùng làm công cụ dò toàn bộ danh sách chứng chỉ.
+    Route::middleware('throttle:30,1')->group(function (): void {
+        Route::get('/certificates', [CertificateController::class, 'index'])->name('certificates.index');
+        Route::get('/certificates/standards', [CertificateController::class, 'standards'])->name('certificates.standards');
+    });
     Route::get('/sitemap-urls', SitemapController::class)->name('sitemap-urls');
 
     Route::post('/auth/login', [AuthController::class, 'login'])->name('auth.login');
@@ -69,6 +77,10 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::apiResource('tags', Admin\TagController::class)->only(['index', 'store', 'update']);
             Route::apiResource('pages', Admin\PageController::class)->except('destroy');
 
+            // `upload` trước `{certificate}` để "upload" không bị nuốt làm một id.
+            Route::post('/certificates/upload', [Admin\CertificateController::class, 'upload'])->name('certificates.upload');
+            Route::apiResource('certificates', Admin\CertificateController::class)->except('destroy');
+
             Route::get('/media', [Admin\MediaController::class, 'index'])->name('media.index');
             Route::post('/media', [Admin\MediaController::class, 'store'])->name('media.store');
 
@@ -88,6 +100,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
                 Route::delete('/categories/{category}', [Admin\CategoryController::class, 'destroy'])->name('categories.destroy');
                 Route::delete('/tags/{tag}', [Admin\TagController::class, 'destroy'])->name('tags.destroy');
                 Route::delete('/pages/{page}', [Admin\PageController::class, 'destroy'])->name('pages.destroy');
+                Route::delete('/certificates/{certificate}', [Admin\CertificateController::class, 'destroy'])->name('certificates.destroy');
                 Route::delete('/media/{medium}', [Admin\MediaController::class, 'destroy'])->name('media.destroy');
             });
         });

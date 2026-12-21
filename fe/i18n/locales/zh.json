@@ -6,7 +6,8 @@
     "insights": "新闻资讯",
     "contact": "联系我们",
     "search": "搜索",
-    "menu": "菜单"
+    "menu": "菜单",
+    "certificates": "证书查询"
   },
   "common": {
     "readMore": "了解更多",
@@ -61,5 +62,51 @@
     "notFoundTitle": "页面未找到",
     "notFoundBody": "您访问的页面不存在或已被移动。",
     "generalTitle": "出现了一些问题"
+  },
+  "certificate": {
+    "title": "证书查询",
+    "subtitle": "Certificate Verification",
+    "badge": "泰达越南",
+    "lead": "查询并核验企业证书记录",
+    "leadEn": "Search and verify company certificate records",
+    "formTitle": "证书搜索",
+    "formHint": "请输入证书编号或企业名称进行查询。",
+    "keyword": "搜索关键词",
+    "keywordPlaceholder": "证书编号 / 公司名称...",
+    "type": "证书类型",
+    "allTypes": "全部证书",
+    "submit": "查询",
+    "disclaimer": "显示的信息取决于泰达记录并核验的数据。",
+    "guideTitle": "查询指南",
+    "guide1": "输入证书编号或企业名称。",
+    "guide2": "查看已记录的证书信息。",
+    "guide3": "核对验证状态和有效期。",
+    "details": "证书详情",
+    "info": "信息",
+    "content": "内容",
+    "number": "证书编号",
+    "standard": "标准",
+    "body": "认证机构",
+    "issueDate": "颁发日期",
+    "expiryDate": "到期日期",
+    "verification": "验证",
+    "source": "验证来源",
+    "file": "证书文件",
+    "download": "下载证书文件",
+    "noExpiry": "长期有效",
+    "empty": "未找到匹配的证书，请检查证书编号或企业名称。",
+    "error": "暂时无法查询，请稍后再试。",
+    "minChars": "请输入至少 2 个字符。",
+    "resultCount": "找到 {n} 份证书",
+    "status": {
+      "verified": "已验证",
+      "expired": "已过期",
+      "revoked": "已撤销"
+    },
+    "verificationText": {
+      "verified": "已核对",
+      "expired": "已失效",
+      "revoked": "证书已被撤销"
+    }
   }
 }

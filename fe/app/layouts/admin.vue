@@ -30,6 +30,7 @@ const navGroups: Array<{ title?: string, items: NavItem[] }> = [
     items: [
       { to: '/admin/services', label: 'Dịch vụ', icon: 'i-lucide-wrench' },
       { to: '/admin/industries', label: 'Ngành nghề', icon: 'i-lucide-factory' },
+      { to: '/admin/certificates', label: 'Chứng chỉ', icon: 'i-lucide-badge-check' },
     ],
   },
   {

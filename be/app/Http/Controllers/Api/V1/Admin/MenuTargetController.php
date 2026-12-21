@@ -47,6 +47,7 @@ class MenuTargetController extends Controller
             SiteRoute::Industries->value => 'Danh sách ngành nghề',
             SiteRoute::Insights->value => 'Danh sách tin tức',
             SiteRoute::Search->value => 'Trang tìm kiếm',
+            SiteRoute::Certificates->value => 'Tra cứu chứng chỉ',
         ];
 
         return array_map(fn (SiteRoute $route): array => [

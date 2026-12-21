@@ -88,7 +88,7 @@ export const HREFLANG: Record<Locale, string> = {
 export type ContentType = 'service' | 'industry' | 'post' | 'page'
 
 /** Khớp với enum `SiteRoute` bên API — đó là bên phát ra các khoá này. */
-export type SiteRoute = 'home' | 'services' | 'industries' | 'insights' | 'search'
+export type SiteRoute = 'home' | 'services' | 'industries' | 'insights' | 'search' | 'certificates'
 
 /**
  * Đích đến của một mục menu, đúng như API trả về. Khớp với `MenuTarget` bên API.
@@ -121,6 +121,8 @@ export const STATIC_ROUTES: { key: SiteRoute, paths: Record<Locale, string>, sit
   // Trang tìm kiếm: người đọc tới được, nhưng một trang kết quả rỗng thì không
   // có gì để Google đọc.
   { key: 'search', paths: { vi: '/tim-kiem', en: '/en/search', zh: '/zh/search' }, sitemap: null },
+  // Trang tra cứu chứng chỉ: phần vỏ là tĩnh, kết quả lấy từ API lúc người đọc bấm tra cứu.
+  { key: 'certificates', paths: { vi: '/tra-cuu-chung-chi', en: '/en/certificate-verification', zh: '/zh/certificate-verification' }, sitemap: 0.7 },
 ]
 
 const ROUTE_PATHS = new Map(STATIC_ROUTES.map(route => [route.key, route.paths]))

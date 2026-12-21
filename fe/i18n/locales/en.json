@@ -6,7 +6,8 @@
     "insights": "Insights",
     "contact": "Contact",
     "search": "Search",
-    "menu": "Menu"
+    "menu": "Menu",
+    "certificates": "Certificate Verification"
   },
   "common": {
     "readMore": "Read more",
@@ -61,5 +62,51 @@
     "notFoundTitle": "Page not found",
     "notFoundBody": "The page you are looking for does not exist or has moved.",
     "generalTitle": "Something went wrong"
+  },
+  "certificate": {
+    "title": "Certificate Verification",
+    "subtitle": "Certificate Verification",
+    "badge": "TAIDA VIETNAM",
+    "lead": "Search and verify company certificate records",
+    "leadEn": "Search and verify company certificate records",
+    "formTitle": "Search certificates",
+    "formHint": "Enter a certificate number or company name.",
+    "keyword": "Search keyword",
+    "keywordPlaceholder": "Certificate number / company name...",
+    "type": "Certificate type",
+    "allTypes": "All certificates",
+    "submit": "Search",
+    "disclaimer": "Information shown depends on data recorded and verified by TAIDA.",
+    "guideTitle": "How to search",
+    "guide1": "Enter the certificate number or company name.",
+    "guide2": "Review the recorded certificate information.",
+    "guide3": "Cross-check verification status and validity.",
+    "details": "CERTIFICATE DETAILS",
+    "info": "Information",
+    "content": "Details",
+    "number": "Certificate No.",
+    "standard": "Standard",
+    "body": "Certification Body",
+    "issueDate": "Issue Date",
+    "expiryDate": "Expiry Date",
+    "verification": "Verification",
+    "source": "Verification Source",
+    "file": "Certificate File",
+    "download": "Download certificate file",
+    "noExpiry": "No expiry",
+    "empty": "No matching certificate found. Please check the certificate number or company name.",
+    "error": "Unable to search right now. Please try again later.",
+    "minChars": "Type at least 2 characters to search.",
+    "resultCount": "{n} certificate(s) found",
+    "status": {
+      "verified": "Verified",
+      "expired": "Expired",
+      "revoked": "Revoked"
+    },
+    "verificationText": {
+      "verified": "Cross-checked",
+      "expired": "No longer valid",
+      "revoked": "Certificate revoked"
+    }
   }
 }

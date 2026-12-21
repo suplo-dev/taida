@@ -9,6 +9,14 @@ const MAX_TOAST_ERRORS = 4
  */
 const FIELD_LABELS: Record<string, string> = {
   body: 'Nội dung',
+  certificate_number: 'Số chứng chỉ',
+  company_name: 'Tên công ty',
+  expiry_date: 'Ngày hết hạn',
+  file_path: 'File chứng chỉ',
+  issue_date: 'Ngày cấp',
+  issuing_organization: 'Đơn vị cấp',
+  standard: 'Tiêu chuẩn',
+  verification_source: 'Nguồn xác minh',
   cover_media_id: 'Ảnh đại diện',
   category_id: 'Danh mục',
   excerpt: 'Mô tả ngắn',

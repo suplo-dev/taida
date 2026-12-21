@@ -329,6 +329,7 @@ export default defineNuxtConfig({
       'tin-tuc/index': { vi: '/tin-tuc', en: '/insights', zh: '/insights' },
       'tin-tuc/[slug]': { vi: '/tin-tuc/[slug]', en: '/insights/[slug]', zh: '/insights/[slug]' },
       'tim-kiem': { vi: '/tim-kiem', en: '/search', zh: '/search' },
+      'tra-cuu-chung-chi': { vi: '/tra-cuu-chung-chi', en: '/certificate-verification', zh: '/certificate-verification' },
 
       // The CMS is Vietnamese-only and must not be duplicated under /en.
       'admin/login': false,
@@ -342,6 +343,8 @@ export default defineNuxtConfig({
       'admin/categories/index': false,
       'admin/pages/index': false,
       'admin/pages/[id]': false,
+      'admin/certificates/index': false,
+      'admin/certificates/[id]': false,
       'admin/media/index': false,
       'admin/menus/index': false,
       'admin/settings/index': false,

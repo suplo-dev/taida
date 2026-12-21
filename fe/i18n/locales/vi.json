@@ -6,7 +6,8 @@
     "insights": "Tin tức",
     "contact": "Liên hệ",
     "search": "Tìm kiếm",
-    "menu": "Menu"
+    "menu": "Menu",
+    "certificates": "Tra cứu chứng chỉ"
   },
   "common": {
     "readMore": "Xem thêm",
@@ -61,5 +62,51 @@
     "notFoundTitle": "Không tìm thấy trang",
     "notFoundBody": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
     "generalTitle": "Đã có lỗi xảy ra"
+  },
+  "certificate": {
+    "title": "Tra cứu chứng chỉ",
+    "subtitle": "Certificate Verification",
+    "badge": "TAIDA VIETNAM",
+    "lead": "Tra cứu thông tin và kiểm tra hồ sơ chứng chỉ doanh nghiệp",
+    "leadEn": "Search and verify company certificate records",
+    "formTitle": "Tìm kiếm chứng chỉ",
+    "formHint": "Nhập số chứng chỉ hoặc tên doanh nghiệp để tra cứu.",
+    "keyword": "Từ khóa tìm kiếm",
+    "keywordPlaceholder": "Nhập số chứng chỉ / tên công ty...",
+    "type": "Loại chứng chỉ",
+    "allTypes": "Tất cả chứng chỉ",
+    "submit": "Tra cứu",
+    "disclaimer": "Thông tin hiển thị phụ thuộc vào dữ liệu được TAIDA ghi nhận và xác minh.",
+    "guideTitle": "Hướng dẫn tra cứu",
+    "guide1": "Nhập số chứng chỉ hoặc tên doanh nghiệp.",
+    "guide2": "Kiểm tra thông tin chứng chỉ được ghi nhận.",
+    "guide3": "Đối chiếu trạng thái xác minh và hiệu lực.",
+    "details": "CERTIFICATE DETAILS",
+    "info": "Thông tin",
+    "content": "Nội dung",
+    "number": "Certificate No.",
+    "standard": "Standard",
+    "body": "Certification Body",
+    "issueDate": "Issue Date",
+    "expiryDate": "Expiry Date",
+    "verification": "Verification",
+    "source": "Verification Source",
+    "file": "Certificate File",
+    "download": "Tải file chứng chỉ",
+    "noExpiry": "Không thời hạn",
+    "empty": "Không tìm thấy chứng chỉ phù hợp. Vui lòng kiểm tra lại số chứng chỉ hoặc tên doanh nghiệp.",
+    "error": "Không thể tra cứu lúc này. Vui lòng thử lại sau.",
+    "minChars": "Nhập ít nhất 2 ký tự để tra cứu.",
+    "resultCount": "Tìm thấy {n} chứng chỉ",
+    "status": {
+      "verified": "Đã xác minh",
+      "expired": "Hết hạn",
+      "revoked": "Đã thu hồi"
+    },
+    "verificationText": {
+      "verified": "Đã đối chiếu",
+      "expired": "Đã hết hiệu lực",
+      "revoked": "Chứng chỉ đã bị thu hồi"
+    }
   }
 }

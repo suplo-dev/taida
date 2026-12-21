@@ -18,4 +18,5 @@ enum SiteRoute: string
     case Industries = 'industries';
     case Insights = 'insights';
     case Search = 'search';
+    case Certificates = 'certificates';
 }

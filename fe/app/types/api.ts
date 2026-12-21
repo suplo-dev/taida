@@ -268,3 +268,41 @@ export interface MenuTargetOption {
   label: string
   published: boolean
 }
+
+/* -------------------------------------------------------------------------- */
+/* Certificates                                                                */
+/* -------------------------------------------------------------------------- */
+
+/** `draft` chỉ có ở CMS; web công khai không bao giờ nhận nó. */
+export type CertificateStatus = 'draft' | 'verified' | 'expired' | 'revoked'
+
+export interface Certificate {
+  id: number
+  certificateNumber: string
+  companyName: string
+  standard: string
+  issuingOrganization: string
+  issueDate: string
+  expiryDate: string | null
+  status: Exclude<CertificateStatus, 'draft'>
+  verificationSource: string | null
+  fileUrl: string | null
+  fileName: string | null
+}
+
+export interface AdminCertificate {
+  id: number
+  certificate_number: string
+  company_name: string
+  standard: string
+  issuing_organization: string
+  issue_date: string
+  expiry_date: string | null
+  status: CertificateStatus
+  /** Trạng thái người đọc thấy: "đã xác minh" quá hạn tự thành "hết hạn". */
+  effective_status: CertificateStatus
+  file_path: string | null
+  file_name: string | null
+  file_url: string | null
+  verification_source: string | null
+}
